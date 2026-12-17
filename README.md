@@ -83,3 +83,24 @@ Email magic-link delivery depends on Supabase Auth email configuration and its c
 ## Images
 
 The gallery deliberately uses designed placeholders, not invented gameplay screenshots. Replace them with real Unity screenshots when ready. Use compressed WebP/JPG and descriptive alt text.
+
+
+## SOMNEX PRO admin workspace (upgrade branch)
+
+The `upgrade/ultimate-pro-audit` branch adds a redesigned responsive studio control workspace in `admin.html`, `admin-pro.css` and `admin-pro.js`. It keeps the existing public site and the current `site_content` data model.
+
+Included in this iteration:
+- Supabase email/password sign-in with an explicit configured-admin UID check.
+- Dashboard values sourced from the existing content record; no fabricated visitor analytics.
+- Featured-game and homepage content editing.
+- Local draft autosave, undo/redo history for the active browser session, draft preview, JSON content export and theme toggle.
+- Supabase connectivity and administrator identity diagnostics.
+- Media and analytics areas explicitly marked as not connected until the relevant services are configured.
+
+Important limitations:
+- The current schema still contains one `site_content` row, not a multi-game manager.
+- Media uploads, galleries, Storage policies, visitor analytics, notifications, multi-user roles and server-side audit trails are not enabled by this front-end iteration.
+- Browser draft history is local to the current browser and is not a secure server audit log.
+- The SQL script now uses the configured administrator Auth UID. Review the migration and verify it against the actual Supabase Auth user before running it.
+- Supabase database changes are not applied by a GitHub commit. Run the SQL manually in the Supabase SQL Editor after reviewing it.
+- GitHub Pages deployment and custom-domain DNS/TLS must be checked after merging/deploying the branch.
