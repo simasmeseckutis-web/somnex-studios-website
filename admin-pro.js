@@ -45,7 +45,7 @@ $("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("
 if(localStorage.getItem("somnex.admin.theme")==="light")document.body.classList.add("light");
 $("#reloadData").addEventListener("click",async()=>{if(dirty&&!confirm("Discard the local draft and reload published content?"))return;localStorage.removeItem(draftKey);await load();toast("Published content reloaded.")});
 $("#clearDraft").addEventListener("click",()=>{localStorage.removeItem(draftKey);draft={...published};history=[];historyIndex=-1;snapshot();fill();toast("Local draft cleared.")});
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();commandOpen()}if(e.key==="Escape"){$("#commandOverlay").hidden=true;$("#previewOverlay").hidden=true}});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();commandOpen();return}if(e.key==="Escape"){$("#commandOverlay").hidden=true;$("#previewOverlay").hidden=true;return}if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){const key=e.key.toLowerCase();if(key==="g"){window.__somnexGoPending=true;setTimeout(()=>window.__somnexGoPending=false,900);return}if(window.__somnexGoPending){window.__somnexGoPending=false;const map={d:"dashboard",g:"game",c:"content"};if(map[key]){e.preventDefault();showView(map[key])}}}});
 $$("[data-command]").forEach(()=>{});
 $("#publishTop").disabled=true;
 renderActivity();init();
