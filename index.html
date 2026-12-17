@@ -11,15 +11,16 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=20261217-a11y">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div class="grain"></div>
 <header class="topbar"><a class="brand" href="#top"><img src="./somnex-mark.svg" alt="" class="mark"><span><b>SOMNEX</b><small>STUDIOS</small></span></a>
-<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-<nav class="nav"><a href="#project">PROJECT</a><a href="#studio">STUDIO</a><a href="#progress">PROGRESS</a><a href="#journal">JOURNAL</a><a href="#contact">CONTACT</a></nav>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+<nav class="nav" id="primary-navigation"><a href="#project">PROJECT</a><a href="#studio">STUDIO</a><a href="#progress">PROGRESS</a><a href="#journal">JOURNAL</a><a href="#contact">CONTACT</a></nav>
 <a class="top-cta" href="#project">DISCOVER THE PROJECT <span>↗</span></a></header>
-<main id="top">
+<main id="main-content">
 <section class="hero">
 <div class="hero-bg"></div><div class="hero-vignette"></div>
 <div class="hero-inner">
@@ -57,5 +58,5 @@
 </main>
 <footer><a class="brand" href="#top"><img src="./somnex-mark.svg" alt="" class="mark"><span><b>SOMNEX</b><small>STUDIOS</small></span></a><span>© <span id="year"></span> SOMNEX STUDIOS · INDEPENDENT GAME DEVELOPMENT</span><a href="./admin.html" class="admin-link">STUDIO ADMIN ↗</a></footer>
 <script src="./supabase-config.js"></script>
-<script src="./app.js"></script>
+<script src="./app.js?v=20261217-a11y"></script>
 </body></html>
