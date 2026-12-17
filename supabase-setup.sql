@@ -151,6 +151,7 @@ create index if not exists analytics_events_path_idx on public.analytics_events 
 alter table public.site_content enable row level security;
 alter table public.studio_games enable row level security;
 alter table public.studio_news enable row level security;
+alter table public.studio_game_updates enable row level security;
 alter table public.studio_tasks enable row level security;
 alter table public.media_assets enable row level security;
 alter table public.studio_activity enable row level security;
