@@ -18,7 +18,7 @@ set search_path = ''
 as $$
   select auth.uid() = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid;
 $$;
-grant execute on function public.is_somnex_admin() to authenticated;
+grant execute on function public.is_somnex_admin() to anon, authenticated;
 
 create table if not exists public.site_content (
   id text primary key check (id = 'main'),
@@ -40,6 +40,7 @@ create table if not exists public.studio_games (
   progress integer not null default 0 check (progress between 0 and 100),
   progress_note text not null default '',
   cover_image_url text not null default '',
+  gallery_urls text[] not null default '{}',
   trailer_url text not null default '',
   release_date date,
   is_featured boolean not null default false,
@@ -48,6 +49,8 @@ create table if not exists public.studio_games (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.studio_games add column if not exists gallery_urls text[] not null default '{}';
 
 create table if not exists public.studio_news (
   id uuid primary key default gen_random_uuid(),
@@ -228,6 +231,7 @@ grant select, insert, update, delete on public.studio_drafts to authenticated;
 grant insert on public.analytics_events to anon, authenticated;
 grant select on public.analytics_events to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
+grant usage on sequence public.analytics_events_id_seq to anon;
 
 -- Public image delivery; only the configured admin can upload, replace or delete.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
