@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="SOMNEX STUDIOS is an independent game development project creating atmospheric interactive experiences. Follow the development of our first psychological horror game.">
+  <title>SOMNEX STUDIOS — Worlds Beyond the Ordinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090a0d;--panel:#111319;--panel2:#171a22;--line:rgba(255,255,255,.1);--muted:#a1a5b1;--text:#f2f3f5;--accent:#b9a5ff;--accent2:#7b68c9;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,10,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.16em;font-size:13px}.mark{width:34px;height:34px;border:1px solid rgba(185,165,255,.65);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-family:var(--mono);font-size:15px;box-shadow:0 0 25px rgba(185,165,255,.12)}nav{display:flex;gap:30px;color:#c5c6ce;font-size:12px;letter-spacing:.12em;text-transform:uppercase}nav a:hover{color:var(--accent)}.nav-cta{border:1px solid var(--line);padding:10px 15px;border-radius:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .hero{min-height:690px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 48%,rgba(95,75,155,.2),transparent 42%),linear-gradient(115deg,#090a0d 25%,#101019 100%)}.hero:before{content:"";position:absolute;width:570px;height:570px;border:1px solid rgba(185,165,255,.12);border-radius:50%;right:5%;top:5%;box-shadow:0 0 0 55px rgba(185,165,255,.025),0 0 0 110px rgba(185,165,255,.018)}.hero:after{content:"";position:absolute;right:17%;top:18%;width:260px;height:430px;background:linear-gradient(180deg,rgba(185,165,255,.15),rgba(185,165,255,0));clip-path:polygon(48% 0,100% 100%,0 100%);filter:blur(25px);opacity:.6}.hero-inner{position:relative;z-index:1;padding:100px 0;max-width:760px}.eyebrow{font:11px var(--mono);color:var(--accent);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:32px;height:1px;background:var(--accent)}h1{font-size:clamp(48px,8vw,100px);line-height:.98;letter-spacing:-.07em;margin:28px 0 25px;font-weight:800}h1 span{color:var(--accent)}.hero p{max-width:550px;color:#b1b3bd;font-size:16px;line-height:1.9}.actions{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}.btn{padding:14px 20px;border:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.12em;display:inline-flex;align-items:center;gap:14px;transition:.2s}.btn.primary{background:var(--accent);color:#0b0b10;border-color:var(--accent);font-weight:800}.btn:hover{transform:translateY(-3px);border-color:var(--accent)}.scroll-note{margin-top:85px;color:#666b78;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+    .section{padding:110px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}.kicker{font:10px var(--mono);color:var(--accent);letter-spacing:.2em;text-transform:uppercase}.section h2{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.055em;margin:13px 0 0}.section-intro{max-width:390px;color:var(--muted);font-size:13px}
+    .game-card{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);background:var(--panel);min-height:420px}.game-art{position:relative;overflow:hidden;min-height:360px;background:radial-gradient(ellipse at 50% 70%,rgba(157,129,213,.25),transparent 40%),linear-gradient(180deg,#1c1c29,#08090c)}.corridor{position:absolute;inset:10% 18% 0;background:linear-gradient(90deg,rgba(0,0,0,.8),transparent 25%,rgba(255,255,255,.08) 50%,transparent 75%,rgba(0,0,0,.8)),linear-gradient(180deg,#252333,#090a0d);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-top:1px solid rgba(255,255,255,.15)}.corridor:before{content:"";position:absolute;left:46%;top:12%;width:8%;height:25%;background:#c9b8ff;box-shadow:0 0 35px 18px rgba(185,165,255,.22)}.corridor:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 24%,rgba(255,255,255,.06) 24.2% 24.5%,transparent 25% 49%)}.art-label{position:absolute;left:24px;bottom:22px;font:10px var(--mono);letter-spacing:.18em;color:#d4caff}.game-info{padding:clamp(28px,5vw,55px);display:flex;flex-direction:column;justify-content:center}.tag{display:inline-block;width:max-content;border:1px solid rgba(185,165,255,.35);color:var(--accent);padding:6px 9px;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.game-info h3{font-size:34px;letter-spacing:-.05em;margin:20px 0 12px}.game-info p{color:var(--muted);font-size:13px;line-height:1.9}.meta{display:flex;gap:25px;margin-top:25px;padding-top:20px;border-top:1px solid var(--line);font:10px var(--mono);color:#8e92a0;text-transform:uppercase;letter-spacing:.1em}.meta b{display:block;color:#e5e3ec;font-weight:400;margin-top:5px}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pillar{background:var(--panel);border:1px solid var(--line);padding:28px;min-height:205px}.num{font:11px var(--mono);color:var(--accent)}.pillar h3{font-size:18px;margin:30px 0 8px}.pillar p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}
+    .status{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.status-box{border:1px solid var(--line);background:var(--panel);padding:30px}.status-line{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}.status-line:last-child{border:0}.status-line span:first-child{color:var(--muted)}.status-line span:last-child{color:var(--accent);font-family:var(--mono);font-size:10px;text-transform:uppercase}.status-copy p{color:var(--muted);font-size:13px;line-height:1.9}
+    .contact{background:linear-gradient(110deg,rgba(185,165,255,.1),transparent 65%),var(--panel);border:1px solid var(--line);padding:clamp(28px,6vw,65px);display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font-size:clamp(30px,5vw,50px);margin:10px 0}.contact p{color:var(--muted);font-size:13px;max-width:490px}
+    footer{padding:35px 0;color:#777b87;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:#e6e3ee}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,1160px)}nav{display:none}.hero{min-height:620px}.hero:before{right:-55%;top:15%}.section{padding:78px 0}.section-head{display:block}.section-intro{margin-top:20px}.game-card{grid-template-columns:1fr}.game-art{min-height:290px}.pillars{grid-template-columns:1fr}.pillar{min-height:160px}.pillar h3{margin-top:20px}.status{grid-template-columns:1fr;gap:20px}.contact{display:block}.contact .btn{margin-top:15px}.scroll-note{margin-top:60px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+  </style>
+</head>
+<body>
+<div class="noise"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="mark">S</span><span>SOMNEX <span style="color:#85818f">STUDIOS</span></span></a>
+  <nav><a href="#about">About</a><a href="#game">Our game</a><a href="#approach">Approach</a><a href="#progress">Progress</a></nav>
+  <a class="nav-cta" href="#contact">Get in touch ↗</a>
+</div></header>
+<main id="top">
+  <section class="hero"><div class="wrap"><div class="hero-inner">
+    <div class="eyebrow">Independent game development</div>
+    <h1>WORLDs BEYOND<br>THE <span>ORDINARY.</span></h1>
+    <p>SOMNEX STUDIOS is an independent game development project focused on atmospheric worlds, unsettling stories and memorable interactive experiences.</p>
+    <div class="actions"><a class="btn primary" href="#game">Explore our first project <span>↘</span></a><a class="btn" href="#about">Discover SOMNEX</a></div>
+    <div class="scroll-note">Scroll to explore&nbsp;&nbsp; ↓</div>
+  </div></div></section>
+
+  <section class="section" id="about"><div class="wrap">
+    <div class="section-head reveal"><div><div class="kicker">01 / Who we are</div><h2>Built around atmosphere.<br>Driven by imagination.</h2></div><p class="section-intro">We are at the beginning of our development journey. Our focus is on building a distinct creative identity and turning an ambitious horror concept into a playable experience.</p></div>
+    <div class="pillars">
+      <article class="pillar reveal"><div class="num">01 — IMMERSION</div><h3>Worlds that feel real</h3><p>Environmental storytelling, carefully shaped spaces and details that reward curiosity.</p></article>
+      <article class="pillar reveal"><div class="num">02 — TENSION</div><h3>Fear through atmosphere</h3><p>We aim to build suspense through sound, pacing, lighting and the unknown.</p></article>
+      <article class="pillar reveal"><div class="num">03 — CRAFT</div><h3>Made with intention</h3><p>Learning, prototyping and refining each part of the experience as development progresses.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="game"><div class="wrap">
+    <div class="section-head reveal"><div><div class="kicker">02 / In development</div><h2>Our first project.</h2></div><p class="section-intro">An original psychological horror game concept set in an abandoned psychiatric hospital. The project is currently in early development.</p></div>
+    <div class="game-card reveal">
+      <div class="game-art"><div class="corridor"></div><div class="art-label">CONCEPT VISUAL / NOT IN-GAME FOOTAGE</div></div>
+      <div class="game-info"><span class="tag">Working title — not final</span><h3>THE HOSPITAL</h3><p>Something is wrong inside the abandoned hospital. Empty corridors, forgotten records and fragments of a story invite the player to uncover what happened. The concept is being explored in Unity; gameplay, story and final title are still in development.</p>
+        <div class="meta"><div>Genre<b>Psychological horror</b></div><div>Engine<b>Unity</b></div><div>Stage<b>Early development</b></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section" id="approach"><div class="wrap">
+    <div class="section-head reveal"><div><div class="kicker">03 / Our approach</div><h2>Small steps.<br>Stronger experiences.</h2></div><p class="section-intro">A thoughtful development process matters more than promises. We are building the foundations first and will share meaningful progress as the project takes shape.</p></div>
+    <div class="pillars">
+      <article class="pillar reveal"><div class="num">PHASE 01</div><h3>Research & direction</h3><p>Define the atmosphere, core premise, references and creative direction.</p></article>
+      <article class="pillar reveal"><div class="num">PHASE 02</div><h3>Prototype</h3><p>Explore movement, interaction, lighting and a small playable environment in Unity.</p></article>
+      <article class="pillar reveal"><div class="num">PHASE 03</div><h3>Production</h3><p>Expand the strongest ideas into a cohesive experience when the foundations are ready.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="progress"><div class="wrap status">
+    <div class="status-copy reveal"><div class="kicker">04 / Development status</div><h2>At the beginning<br>of something.</h2><p>Our first project is in its early development stage. We have started working in Unity, but a playable prototype is not available yet. This page will evolve alongside the project.</p></div>
+    <div class="status-box reveal">
+      <div class="status-line"><span>Studio</span><span>SOMNEX STUDIOS</span></div>
+      <div class="status-line"><span>Project</span><span>First horror game</span></div>
+      <div class="status-line"><span>Engine</span><span>Unity</span></div>
+      <div class="status-line"><span>Development</span><span>Early stage</span></div>
+      <div class="status-line"><span>Playable prototype</span><span>Not available yet</span></div>
+    </div>
+  </div></section>
+
+  <section class="section" id="contact"><div class="wrap"><div class="contact reveal">
+    <div><div class="kicker">05 / Contact</div><h2>Follow the journey.</h2><p>Interested in the project or want to follow its development? Check back as SOMNEX STUDIOS grows and more information becomes available.</p></div>
+    <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+  </div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span class="footer-brand">© <span id="year"></span> SOMNEX STUDIOS</span><span>Independent game development project</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+  }), {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
