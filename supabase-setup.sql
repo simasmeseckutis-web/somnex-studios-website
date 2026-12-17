@@ -66,6 +66,17 @@ create table if not exists public.studio_news (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.studio_game_updates (
+  id uuid primary key default gen_random_uuid(),
+  game_id uuid not null references public.studio_games(id) on delete cascade,
+  title text not null,
+  body text not null default '',
+  status text not null default 'draft' check (status in ('draft','published')),
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists public.studio_tasks (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -175,6 +186,18 @@ create policy "Published news is public" on public.studio_news
 create policy "Admin manages news" on public.studio_news
   for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
 
+drop policy if exists "Published game updates are public" on public.studio_game_updates;
+drop policy if exists "Admin manages game updates" on public.studio_game_updates;
+create policy "Published game updates are public" on public.studio_game_updates
+  for select to anon, authenticated using (
+    (status = 'published' and exists (
+      select 1 from public.studio_games g
+      where g.id = game_id and g.is_published = true
+    )) or public.is_somnex_admin()
+  );
+create policy "Admin manages game updates" on public.studio_game_updates
+  for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+
 drop policy if exists "Admin manages tasks" on public.studio_tasks;
 create policy "Admin manages tasks" on public.studio_tasks
   for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
@@ -225,13 +248,13 @@ create policy "Admin reads analytics" on public.analytics_events
 
 -- Least-privilege table grants; RLS remains the actual authorization boundary.
 revoke all on public.site_content, public.studio_games, public.studio_news,
-  public.studio_tasks, public.media_assets, public.studio_activity,
+  public.studio_game_updates, public.studio_tasks, public.media_assets, public.studio_activity,
   public.studio_revisions, public.studio_drafts, public.analytics_events
   from public, anon, authenticated;
 grant select on public.site_content to anon, authenticated;
 grant insert, update on public.site_content to authenticated;
-grant select on public.studio_games, public.studio_news, public.media_assets to anon, authenticated;
-grant insert, update, delete on public.studio_games, public.studio_news, public.media_assets to authenticated;
+grant select on public.studio_games, public.studio_news, public.studio_game_updates, public.media_assets to anon, authenticated;
+grant insert, update, delete on public.studio_games, public.studio_news, public.studio_game_updates, public.media_assets to authenticated;
 grant select, insert, update, delete on public.studio_tasks to authenticated;
 grant select, insert on public.studio_activity to authenticated;
 grant select, insert on public.studio_revisions to authenticated;
