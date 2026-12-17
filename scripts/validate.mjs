@@ -16,7 +16,7 @@ for (const file of ["index.html","admin.html"]) {
     if (!asset.startsWith("http") && !asset.startsWith("#")) assert.ok(fs.existsSync(path.join(root,asset)),file+" references missing asset "+asset);
   }
 }
-for (const view of ["dashboard","game","content","media","analytics","system","news","tasks"]) {
+for (const view of ["dashboard","game","content","media","analytics","system","news","updates","tasks"]) {
   assert.ok(admin.includes('data-view="'+view+'"'),"Missing admin nav item "+view);
   assert.ok(admin.includes('id="view-'+view+'"'),"Missing admin view "+view);
 }
@@ -26,7 +26,7 @@ for (const id of ["gamesList","gameEditor","newsList","newsEditor","taskList","m
 assert.ok(config.includes("SUPABASE_URL")&&config.includes("SUPABASE_ANON_KEY")&&config.includes("ADMIN_USER_ID"));
 assert.ok(!config.includes("SUPABASE_SERVICE_ROLE_KEY")&&!config.includes("SUPABASE_SECRET_KEY"),"Secret key configuration must not be added to the browser config");
 assert.ok(!sql.includes("YOUR_ADMIN_USER_UUID"));
-for (const table of ["site_content","studio_games","studio_news","studio_tasks","media_assets","studio_activity","studio_revisions","studio_drafts","analytics_events"]) {
+for (const table of ["site_content","studio_games","studio_news","studio_game_updates","studio_tasks","media_assets","studio_activity","studio_revisions","studio_drafts","analytics_events"]) {
   assert.ok(sql.includes("alter table public."+table+" enable row level security"),"RLS missing for "+table);
 }
 assert.ok(sql.includes("64581f3a-7c17-478d-87c9-aa8499a6135a"),"Admin UID not bound in migration");
