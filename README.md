@@ -21,7 +21,7 @@ Supabase project: `ravuuzlpwschacmnumiz` (London).
 1. Open Supabase **Authentication → Users** and verify that the administrator account exists.
 2. Confirm its Auth UID is exactly the value in `supabase-config.js` (`ADMIN_USER_ID`) and in `supabase-setup.sql`. If it differs, update both before running the migration.
 3. Open **SQL Editor**, create a new query, paste the complete `supabase-setup.sql` file and run it.
-4. Confirm the application tables exist: `site_content`, `studio_games`, `studio_news`, `studio_tasks`, `media_assets`, `studio_activity`, `studio_revisions`, `studio_drafts`, and `analytics_events`.
+4. Confirm the application tables exist: `site_content`, `studio_games`, `studio_news`, `studio_game_updates`, `studio_tasks`, `media_assets`, `studio_activity`, `studio_revisions`, `studio_drafts`, and `analytics_events`.
 5. In **Authentication → URL Configuration**, set Site URL to `https://somnex.studio` and add `https://somnex.studio/admin.html` to Redirect URLs.
 6. Disable public sign-ups. Enable Email + Password for the pre-created administrator. Enable MFA for the admin and the associated email account when available.
 7. Do not put a service-role key, secret key, database password or access token in this repository. The browser publishable key is public by design; RLS is the security boundary.
@@ -38,7 +38,7 @@ Modules:
 - **Dashboard:** live counts from Supabase, current featured project and recent activity.
 - **Game Manager:** multi-game create, edit, publish/unpublish and delete; cover image and trailer URLs; release date; status and progress.
 - **Content Manager:** homepage text and featured project copy, local/server draft autosave, preview, undo/redo and publish.
-- **News & Updates:** draft and publish studio announcements.
+- **News & Updates:** draft and publish studio announcements.\n- **Game Update History:** publish game-specific development logs and patch notes.
 - **Media Manager:** upload supported images to Supabase Storage, browse/copy public URLs and delete assets.
 - **Analytics:** anonymous first-party page views, date range, daily chart, active anonymous sessions and popular paths.
 - **Project Tasks:** task creation, priority, due date and status.
