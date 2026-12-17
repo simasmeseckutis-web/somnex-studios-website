@@ -241,7 +241,7 @@ create policy "Admin writes revisions" on public.studio_revisions
 drop policy if exists "Admin manages drafts" on public.studio_drafts;
 create policy "Admin manages drafts" on public.studio_drafts
   for all to authenticated using (public.is_somnex_admin() and owner_id = (select auth.uid()))
-  with check (public.is_somnex_admin() and owner_id = auth.uid());
+  with check (public.is_somnex_admin() and owner_id = (select auth.uid()));
 
 drop policy if exists "Public records page views" on public.analytics_events;
 drop policy if exists "Admin reads analytics" on public.analytics_events;
