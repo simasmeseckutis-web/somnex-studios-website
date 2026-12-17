@@ -175,16 +175,24 @@ drop policy if exists "Published games are public" on public.studio_games;
 drop policy if exists "Admin manages games" on public.studio_games;
 create policy "Published games are public" on public.studio_games
   for select to anon, authenticated using (is_published = true or public.is_somnex_admin());
-create policy "Admin manages games" on public.studio_games
-  for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+drop policy if exists "Admin inserts games" on public.studio_games;
+drop policy if exists "Admin updates games" on public.studio_games;
+drop policy if exists "Admin deletes games" on public.studio_games;
+create policy "Admin inserts games" on public.studio_games for insert to authenticated with check (public.is_somnex_admin());
+create policy "Admin updates games" on public.studio_games for update to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+create policy "Admin deletes games" on public.studio_games for delete to authenticated using (public.is_somnex_admin());
 
 -- News follows draft/publish visibility.
 drop policy if exists "Published news is public" on public.studio_news;
 drop policy if exists "Admin manages news" on public.studio_news;
 create policy "Published news is public" on public.studio_news
   for select to anon, authenticated using (status = 'published' or public.is_somnex_admin());
-create policy "Admin manages news" on public.studio_news
-  for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+drop policy if exists "Admin inserts news" on public.studio_news;
+drop policy if exists "Admin updates news" on public.studio_news;
+drop policy if exists "Admin deletes news" on public.studio_news;
+create policy "Admin inserts news" on public.studio_news for insert to authenticated with check (public.is_somnex_admin());
+create policy "Admin updates news" on public.studio_news for update to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+create policy "Admin deletes news" on public.studio_news for delete to authenticated using (public.is_somnex_admin());
 
 drop policy if exists "Published game updates are public" on public.studio_game_updates;
 drop policy if exists "Admin manages game updates" on public.studio_game_updates;
