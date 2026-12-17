@@ -17,6 +17,8 @@ document.getElementById("year").textContent=new Date().getFullYear();
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
-toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
-nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+function setMenuOpen(open){if(!toggle||!nav)return;nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close menu":"Open menu")}
+toggle?.addEventListener("click",()=>setMenuOpen(toggle.getAttribute("aria-expanded")!=="true"));
+nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenuOpen(false)));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&toggle?.getAttribute("aria-expanded")==="true"){setMenuOpen(false);toggle.focus()}});
 loadContent();
