@@ -12,7 +12,7 @@ for (const file of ["index.html","admin.html"]) {
   const duplicates=ids.filter((id,i)=>ids.indexOf(id)!==i);
   assert.deepEqual([...new Set(duplicates)],[],file+" contains duplicate IDs");
   for (const match of html.matchAll(/<(?:script|link)[^>]+(?:src|href)=["']\.\/([^"']+)["']/g)) {
-    const asset=match[1];
+    const asset=match[1].split(/[?#]/,1)[0];
     if (!asset.startsWith("http") && !asset.startsWith("#")) assert.ok(fs.existsSync(path.join(root,asset)),file+" references missing asset "+asset);
   }
 }
