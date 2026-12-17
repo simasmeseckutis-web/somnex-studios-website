@@ -18,7 +18,8 @@ set search_path = ''
 as $$
   select (select auth.uid()) = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid;
 $$;
-revoke all on function public.is_somnex_admin() from public;\ngrant execute on function public.is_somnex_admin() to anon, authenticated;
+revoke all on function public.is_somnex_admin() from public;
+grant execute on function public.is_somnex_admin() to anon, authenticated;
 
 create table if not exists public.site_content (
   id text primary key check (id = 'main'),
