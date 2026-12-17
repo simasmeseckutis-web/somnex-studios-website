@@ -24,7 +24,7 @@ for (const id of ["gamesList","gameEditor","newsList","newsEditor","taskList","m
   assert.ok(admin.includes('id="'+id+'"'),"Missing admin UI target "+id);
 }
 assert.ok(config.includes("SUPABASE_URL")&&config.includes("SUPABASE_ANON_KEY")&&config.includes("ADMIN_USER_ID"));
-assert.ok(!/SUPABASE_SERVICE_ROLE_KEY\\s*:/i.test(config)&&!/SUPABASE_SECRET_KEY\\s*:/i.test(config),"Secret key configuration must not be added to the browser config");
+assert.ok(!config.includes("SUPABASE_SERVICE_ROLE_KEY")&&!config.includes("SUPABASE_SECRET_KEY"),"Secret key configuration must not be added to the browser config");
 assert.ok(!sql.includes("YOUR_ADMIN_USER_UUID"));
 for (const table of ["site_content","studio_games","studio_news","studio_tasks","media_assets","studio_activity","studio_revisions","studio_drafts","analytics_events"]) {
   assert.ok(sql.includes("alter table public."+table+" enable row level security"),"RLS missing for "+table);
