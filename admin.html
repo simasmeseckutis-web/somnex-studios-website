@@ -43,7 +43,7 @@
       <div class="sidebar-bottom"><div class="user-chip"><span class="avatar">S</span><span><b>Studio Admin</b><small id="userEmail"></small></span></div><button id="signOut" class="signout">SIGN OUT ↗</button></div>
     </aside>
     <div class="main-area">
-      <div class="page-head"><div><div class="eyebrow" id="crumb">OVERVIEW / COMMAND CENTER</div><h1 id="pageTitle">DASHBOARD<span>.</span></h1></div><div class="head-actions"><button class="quiet-btn" id="commandOpen">⌘ SEARCH / COMMAND <kbd>Ctrl K</kbd></button><button class="primary-btn compact" id="publishTop">PUBLISH CHANGES ↗</button></div></div>
+      <div class="page-head"><div><div class="eyebrow" id="crumb">OVERVIEW / COMMAND CENTER</div><h1 id="pageTitle">DASHBOARD<span>.</span></h1></div><div class="head-actions"><button class="quiet-btn" id="notificationOpen">♧ NOTIFICATIONS</button><button class="quiet-btn" id="commandOpen">⌘ SEARCH / COMMAND <kbd>Ctrl K</kbd></button><button class="primary-btn compact" id="publishTop">PUBLISH CHANGES ↗</button></div></div>
       <div class="notice-strip" id="notice" role="status">Connecting to your studio workspace…</div>
       <section class="view active" id="view-dashboard">
         <div class="welcome-row"><div><h2>Welcome back.</h2><p>Your studio at a glance. Data below comes from the connected content record and current browser session.</p></div><span class="date-stamp" id="today"></span></div>
@@ -80,6 +80,7 @@
   </section>
 </main>
 <div class="command-overlay" id="commandOverlay" hidden><div class="command-box"><div class="command-search"><span>⌕</span><input id="commandInput" placeholder="Search pages and actions…" autocomplete="off"><kbd>ESC</kbd></div><div id="commandResults"></div></div></div>
+<div class="command-overlay" id="notificationOverlay" hidden><div class="command-box"><div class="command-search"><b>STUDIO NOTIFICATIONS</b><button class="quiet-btn" id="closeNotifications">CLOSE ✕</button></div><div id="notificationList"></div></div></div>
 <div class="preview-overlay" id="previewOverlay" hidden><div class="preview-window"><div class="preview-head"><b>DRAFT PREVIEW</b><button id="closePreview" class="quiet-btn">CLOSE ✕</button></div><div id="previewBody" class="preview-body"></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./supabase-config.js"></script><script src="./admin-pro.js"></script>
