@@ -1,14 +1,520 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09080d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex,nofollow,noarchive"><title>SOMNEX / Secure Studio Control</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"><style>
-[hidden]{display:none!important}.admin-wrap{width:min(900px,92%);margin:55px auto 90px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:35px}.admin-top h1{font:500 clamp(28px,5vw,45px) Cinzel,Georgia,serif;margin:12px 0}.admin-note{padding:17px 20px;border:1px solid #9d7bd955;background:#20182b;color:#d7c8ec;font-size:12px;line-height:1.8;margin-bottom:25px}.admin-card{background:#111117;border:1px solid #ffffff20;padding:25px;margin:16px 0}.admin-card h2{font:500 20px Cinzel,Georgia,serif;margin:0 0 20px}.field{display:grid;gap:7px;margin:15px 0}.field label{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#b99af3;text-transform:uppercase}.field input,.field textarea,.field select{width:100%;padding:12px;background:#09090e;color:#f2eff7;border:1px solid #ffffff2a;border-radius:2px;font:13px Manrope,Arial}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:1px solid #b99af3}.field small{color:#8f8799;font-size:11px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.admin-btn{border:1px solid #b99af388;background:transparent;color:#eee7f6;padding:12px 16px;font:10px 'DM Mono',monospace;letter-spacing:.1em;cursor:pointer}.admin-btn.primary{background:#b99af3;color:#100d16;border-color:#b99af3}.admin-btn:hover{filter:brightness(1.12)}.range-row{display:flex;gap:15px;align-items:center}.range-row input{flex:1}.range-row output{color:#c6a9f6;font:18px 'DM Mono',monospace;min-width:50px}.saved{color:#b99af3;font:11px 'DM Mono',monospace;min-height:20px;overflow-wrap:anywhere}.admin-back{color:#b99af3;font:10px 'DM Mono',monospace}.admin-footer{color:#7d7587;font-size:11px;line-height:1.7;margin-top:25px}.login-card{max-width:520px;margin:50px auto}.login-card p{color:#a9a1b3;font-size:13px;line-height:1.8}.signed{font:10px 'DM Mono',monospace;color:#a99abf;overflow-wrap:anywhere}@media(max-width:600px){.admin-card{padding:18px}.admin-top{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="grain"></div><header class="topbar"><a class="brand" href="./index.html"><img src="./assets/somnex-mark.svg" class="mark" alt=""><span><b>SOMNEX</b><small>STUDIOS</small></span></a><a class="admin-back" href="./index.html">← VIEW WEBSITE</a></header>
-<main class="admin-wrap"><div class="admin-top"><div><p class="eyebrow-small">RESTRICTED WORKSPACE · AUTHENTICATED ACCESS</p><h1>STUDIO CONTROL</h1><p style="color:#9e96aa;font-size:13px">Manage the public project information.</p></div><span class="tag">SECURE ADMIN</span></div>
-<div class="admin-note"><b>Protected publishing:</b> Sign-in uses Supabase email authentication. Database Row Level Security allows writes only from the single administrator UUID configured in Supabase. The browser key is public by design; it cannot bypass database policies. Never add a Supabase service-role key, GitHub token or password to this repository.</div>
-<div id="setupWarning" class="admin-card" hidden><h2>One-time security setup required</h2><p style="color:#b9b1c2;line-height:1.8">The secure admin is not enabled yet. Create a Supabase project, run <code>supabase-setup.sql</code> after replacing the admin UUID, then fill in <code>supabase-config.js</code>. Follow the V4 README before using this panel.</p></div>
-<section id="loginPanel" class="admin-card login-card" hidden><h2>Administrator sign in</h2><p>Enter the email address of the pre-created administrator account. A one-time sign-in link will be sent to that inbox. Public sign-ups should remain disabled in Supabase.</p><form id="loginForm"><div class="field"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="email" required placeholder="Your verified admin email"></div><button class="admin-btn primary" type="submit">SEND SECURE SIGN-IN LINK</button></form></section>
-<section id="editorPanel" hidden><div class="admin-card"><b>Authenticated as</b><p class="signed" id="signedInAs"></p><p id="notAdmin" hidden style="color:#ff9b9b">This account is not the configured administrator. Editing is disabled by the database security policy.</p><button class="admin-btn" id="logout" type="button">SIGN OUT</button></div>
-<form id="editor"><section class="admin-card"><h2>01 / Project identity</h2><div class="field"><label for="gameTitle">Game title</label><input id="gameTitle" name="gameTitle"></div><div class="field"><label for="gameSubtitle">Short subtitle</label><input id="gameSubtitle" name="gameSubtitle"></div><div class="field"><label for="gameDescription">Game description</label><textarea id="gameDescription" name="gameDescription"></textarea></div><div class="field"><label for="genre">Genre</label><input id="genre" name="genre"></div><div class="field"><label for="engine">Engine</label><input id="engine" name="engine"></div><div class="field"><label for="platform">Platform</label><input id="platform" name="platform"></div></section>
-<section class="admin-card"><h2>02 / Live development status</h2><div class="field"><label for="status">Game status</label><select id="status" name="status"><option>CONCEPT</option><option>IN DEVELOPMENT</option><option>PROTOTYPE</option><option>PLAYTESTING</option><option>RELEASED</option><option>ON HOLD</option></select></div><div class="field"><label for="progress">Progress percentage</label><div class="range-row"><input id="progress" name="progress" type="range" min="0" max="100" step="1"><output id="progressOutput">10%</output></div><small>Use an honest estimate. This is a visual progress indicator, not an independently verified metric.</small></div><div class="field"><label for="progressNote">Progress note</label><textarea id="progressNote" name="progressNote"></textarea></div></section>
-<section class="admin-card"><h2>03 / Homepage and journal</h2><div class="field"><label for="heroTitle">Hero headline</label><input id="heroTitle" name="heroTitle"></div><div class="field"><label for="heroText">Hero description</label><textarea id="heroText" name="heroText"></textarea></div><div class="field"><label for="devlogTitle">Latest journal title</label><input id="devlogTitle" name="devlogTitle"></div><div class="field"><label for="devlogText">Latest journal text</label><textarea id="devlogText" name="devlogText"></textarea></div><div class="field"><label for="contactText">Contact section text</label><textarea id="contactText" name="contactText"></textarea></div><div class="field"><label for="contactEmail">Public contact email (optional)</label><input id="contactEmail" name="contactEmail" type="email" placeholder="hello@somnex.studio"></div></section>
-<div class="actions"><button class="admin-btn primary" type="button" id="saveRemote">PUBLISH CHANGES</button><button class="admin-btn" type="button" id="download">EXPORT BACKUP JSON</button><button class="admin-btn" type="button" id="reset">RELOAD PUBLISHED VERSION</button></div></form></section>
-<p class="saved" id="message" aria-live="polite"></p><p class="admin-footer">Security is enforced by Supabase Row Level Security, not by hiding this URL or relying on front-end checks. Keep admin sign-ups disabled and protect the administrator email account with MFA. GitHub repository write access remains separate from this website admin.</p></main>
-<script src="./supabase-config.js"></script><script src="./admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+
+<title>SOMNEX / Secure Studio Control</title>
+
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+
+<style>
+[hidden] {
+  display: none !important;
+}
+
+.admin-wrap {
+  width: min(900px,92%);
+  margin: 55px auto 90px;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.admin-top h1 {
+  font: 500 clamp(28px,5vw,45px) Cinzel,Georgia,serif;
+  margin: 12px 0;
+}
+
+.admin-note {
+  padding: 17px 20px;
+  border: 1px solid #9d7bd955;
+  background: #20182b;
+  color: #d7c8ec;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.admin-card {
+  background: #111117;
+  border: 1px solid #ffffff20;
+  padding: 25px;
+  margin: 16px 0;
+}
+
+.admin-card h2 {
+  font: 500 20px Cinzel,Georgia,serif;
+  margin: 0 0 20px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.field label {
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: .12em;
+  color: #b99af3;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 12px;
+  background: #09090e;
+  color: #f2eff7;
+  border: 1px solid #ffffff2a;
+  border-radius: 2px;
+  font: 13px Manrope,Arial;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: 1px solid #b99af3;
+}
+
+.field small {
+  color: #8f8799;
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.admin-btn {
+  border: 1px solid #b99af388;
+  background: transparent;
+  color: #eee7f6;
+  padding: 12px 16px;
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+.admin-btn.primary {
+  background: #b99af3;
+  color: #100d16;
+  border-color: #b99af3;
+}
+
+.admin-btn:hover {
+  filter: brightness(1.12);
+}
+
+.range-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.range-row input {
+  flex: 1;
+}
+
+.range-row output {
+  color: #c6a9f6;
+  font: 18px 'DM Mono',monospace;
+  min-width: 50px;
+}
+
+.saved {
+  color: #b99af3;
+  font: 11px 'DM Mono',monospace;
+  min-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.admin-back {
+  color: #b99af3;
+  font: 10px 'DM Mono',monospace;
+}
+
+.admin-footer {
+  color: #7d7587;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+
+.login-card {
+  max-width: 520px;
+  margin: 50px auto;
+}
+
+.login-card p {
+  color: #a9a1b3;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.signed {
+  font: 10px 'DM Mono',monospace;
+  color: #a99abf;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:600px) {
+  .admin-card {
+    padding: 18px;
+  }
+
+  .admin-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <a class="brand" href="./index.html">
+    <img src="./assets/somnex-mark.svg" class="mark" alt="">
+    <span>
+      <b>SOMNEX</b>
+      <small>STUDIOS</small>
+    </span>
+  </a>
+
+  <a class="admin-back" href="./index.html">
+    ← VIEW WEBSITE
+  </a>
+</header>
+
+<main class="admin-wrap">
+
+  <div class="admin-top">
+    <div>
+      <p class="eyebrow-small">
+        RESTRICTED WORKSPACE · AUTHENTICATED ACCESS
+      </p>
+
+      <h1>STUDIO CONTROL</h1>
+
+      <p style="color:#9e96aa;font-size:13px">
+        Manage the public project information.
+      </p>
+    </div>
+
+    <span class="tag">SECURE ADMIN</span>
+  </div>
+
+  <div class="admin-note">
+    <b>Protected publishing:</b>
+    Sign-in uses Supabase email and password authentication.
+    Database Row Level Security allows writes only from the
+    configured administrator UUID. The browser key is public
+    by design and cannot bypass database policies.
+    Never add a Supabase service-role key, GitHub token or
+    password to this repository.
+  </div>
+
+  <!-- SETUP WARNING -->
+
+  <div id="setupWarning" class="admin-card" hidden>
+    <h2>One-time security setup required</h2>
+
+    <p style="color:#b9b1c2;line-height:1.8">
+      The secure admin is not enabled yet. Create a Supabase
+      project, configure the administrator UUID, run the
+      security SQL and fill in supabase-config.js.
+    </p>
+  </div>
+
+  <!-- LOGIN -->
+
+  <section id="loginPanel" class="admin-card login-card" hidden>
+
+    <h2>Administrator sign in</h2>
+
+    <p>
+      Sign in using your pre-created administrator email
+      and password. Public sign-ups should remain disabled.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="adminEmail">Admin email</label>
+
+        <input
+          id="adminEmail"
+          type="email"
+          autocomplete="username"
+          required
+          placeholder="Your admin email"
+        >
+      </div>
+
+      <div class="field">
+        <label for="adminPassword">Password</label>
+
+        <input
+          id="adminPassword"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Your admin password"
+        >
+      </div>
+
+      <button class="admin-btn primary" type="submit">
+        SECURE SIGN IN
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- EDITOR -->
+
+  <section id="editorPanel" hidden>
+
+    <div class="admin-card">
+
+      <b>Authenticated as</b>
+
+      <p class="signed" id="signedInAs"></p>
+
+      <p
+        id="notAdmin"
+        hidden
+        style="color:#ff9b9b"
+      >
+        This account is not the configured administrator.
+        Editing is disabled by the database security policy.
+      </p>
+
+      <button
+        class="admin-btn"
+        id="logout"
+        type="button"
+      >
+        SIGN OUT
+      </button>
+
+    </div>
+
+    <form id="editor">
+
+      <!-- PROJECT IDENTITY -->
+
+      <section class="admin-card">
+
+        <h2>01 / Project identity</h2>
+
+        <div class="field">
+          <label for="gameTitle">Game title</label>
+          <input id="gameTitle" name="gameTitle">
+        </div>
+
+        <div class="field">
+          <label for="gameSubtitle">Short subtitle</label>
+          <input id="gameSubtitle" name="gameSubtitle">
+        </div>
+
+        <div class="field">
+          <label for="gameDescription">Game description</label>
+          <textarea id="gameDescription" name="gameDescription"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="genre">Genre</label>
+          <input id="genre" name="genre">
+        </div>
+
+        <div class="field">
+          <label for="engine">Engine</label>
+          <input id="engine" name="engine">
+        </div>
+
+        <div class="field">
+          <label for="platform">Platform</label>
+          <input id="platform" name="platform">
+        </div>
+
+      </section>
+
+      <!-- DEVELOPMENT STATUS -->
+
+      <section class="admin-card">
+
+        <h2>02 / Live development status</h2>
+
+        <div class="field">
+          <label for="status">Game status</label>
+
+          <select id="status" name="status">
+            <option>CONCEPT</option>
+            <option>IN DEVELOPMENT</option>
+            <option>PROTOTYPE</option>
+            <option>PLAYTESTING</option>
+            <option>RELEASED</option>
+            <option>ON HOLD</option>
+          </select>
+        </div>
+
+        <div class="field">
+
+          <label for="progress">
+            Progress percentage
+          </label>
+
+          <div class="range-row">
+
+            <input
+              id="progress"
+              name="progress"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+            >
+
+            <output id="progressOutput">10%</output>
+
+          </div>
+
+          <small>
+            Use an honest estimate. This is a visual progress
+            indicator, not an independently verified metric.
+          </small>
+
+        </div>
+
+        <div class="field">
+          <label for="progressNote">Progress note</label>
+          <textarea id="progressNote" name="progressNote"></textarea>
+        </div>
+
+      </section>
+
+      <!-- HOMEPAGE AND JOURNAL -->
+
+      <section class="admin-card">
+
+        <h2>03 / Homepage and journal</h2>
+
+        <div class="field">
+          <label for="heroTitle">Hero headline</label>
+          <input id="heroTitle" name="heroTitle">
+        </div>
+
+        <div class="field">
+          <label for="heroText">Hero description</label>
+          <textarea id="heroText" name="heroText"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="devlogTitle">Latest journal title</label>
+          <input id="devlogTitle" name="devlogTitle">
+        </div>
+
+        <div class="field">
+          <label for="devlogText">Latest journal text</label>
+          <textarea id="devlogText" name="devlogText"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="contactText">Contact section text</label>
+          <textarea id="contactText" name="contactText"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="contactEmail">
+            Public contact email (optional)
+          </label>
+
+          <input
+            id="contactEmail"
+            name="contactEmail"
+            type="email"
+            placeholder="hello@somnex.studio"
+          >
+        </div>
+
+      </section>
+
+      <!-- ACTIONS -->
+
+      <div class="actions">
+
+        <button
+          class="admin-btn primary"
+          type="button"
+          id="saveRemote"
+        >
+          PUBLISH CHANGES
+        </button>
+
+        <button
+          class="admin-btn"
+          type="button"
+          id="download"
+        >
+          EXPORT BACKUP JSON
+        </button>
+
+        <button
+          class="admin-btn"
+          type="button"
+          id="reset"
+        >
+          RELOAD PUBLISHED VERSION
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <p
+    class="saved"
+    id="message"
+    aria-live="polite"
+  ></p>
+
+  <p class="admin-footer">
+    Security is enforced by Supabase Row Level Security,
+    not by hiding this URL or relying on front-end checks.
+    Keep admin sign-ups disabled and protect the administrator
+    email account with MFA. GitHub repository write access
+    remains separate from this website admin.
+  </p>
+
+</main>
+
+<script src="./supabase-config.js"></script>
+<script src="./admin.js"></script>
+
+</body>
+</html>
