@@ -227,6 +227,13 @@ create policy "SOMNEX game updates update guard" on public.studio_game_updates
 create policy "SOMNEX game updates delete guard" on public.studio_game_updates
   as restrictive for delete to authenticated using (public.is_somnex_admin());
 
+-- Recreate these policies idempotently; they may already exist in older deployments.
+drop policy if exists "Published game updates are public" on public.studio_game_updates;
+drop policy if exists "SOMNEX admin reads all game updates" on public.studio_game_updates;
+drop policy if exists "SOMNEX admin inserts game updates" on public.studio_game_updates;
+drop policy if exists "SOMNEX admin updates game updates" on public.studio_game_updates;
+drop policy if exists "SOMNEX admin deletes game updates" on public.studio_game_updates;
+
 create policy "Published game updates are public" on public.studio_game_updates
   for select to anon, authenticated using (
     status = 'published' and exists (
