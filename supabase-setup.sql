@@ -16,9 +16,9 @@ stable
 security invoker
 set search_path = ''
 as $$
-  select auth.uid() = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid;
+  select (select auth.uid()) = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid;
 $$;
-grant execute on function public.is_somnex_admin() to anon, authenticated;
+revoke all on function public.is_somnex_admin() from public;\ngrant execute on function public.is_somnex_admin() to anon, authenticated;
 
 create table if not exists public.site_content (
   id text primary key check (id = 'main'),
@@ -190,18 +190,18 @@ drop policy if exists "Admin writes activity" on public.studio_activity;
 create policy "Admin reads activity" on public.studio_activity
   for select to authenticated using (public.is_somnex_admin());
 create policy "Admin writes activity" on public.studio_activity
-  for insert to authenticated with check (public.is_somnex_admin() and actor_id = auth.uid());
+  for insert to authenticated with check (public.is_somnex_admin() and actor_id = (select auth.uid()));
 
 drop policy if exists "Admin reads revisions" on public.studio_revisions;
 drop policy if exists "Admin writes revisions" on public.studio_revisions;
 create policy "Admin reads revisions" on public.studio_revisions
   for select to authenticated using (public.is_somnex_admin());
 create policy "Admin writes revisions" on public.studio_revisions
-  for insert to authenticated with check (public.is_somnex_admin() and created_by = auth.uid());
+  for insert to authenticated with check (public.is_somnex_admin() and created_by = (select auth.uid()));
 
 drop policy if exists "Admin manages drafts" on public.studio_drafts;
 create policy "Admin manages drafts" on public.studio_drafts
-  for all to authenticated using (public.is_somnex_admin() and owner_id = auth.uid())
+  for all to authenticated using (public.is_somnex_admin() and owner_id = (select auth.uid()))
   with check (public.is_somnex_admin() and owner_id = auth.uid());
 
 drop policy if exists "Public records page views" on public.analytics_events;
