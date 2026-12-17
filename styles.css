@@ -24,3 +24,14 @@
 .changelog-item small{font:9px var(--mono);letter-spacing:.13em;color:var(--purple)}
 .changelog-item h3{font:500 18px var(--serif);margin:12px 0}
 .changelog-item p{font-size:12px;line-height:1.85;color:var(--muted);white-space:pre-wrap}
+
+
+/* Accessibility improvements */
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:12px 16px;background:var(--purple);color:#100d16;font:600 12px var(--sans);transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
