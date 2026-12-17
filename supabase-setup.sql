@@ -230,8 +230,7 @@ grant select, insert on public.studio_revisions to authenticated;
 grant select, insert, update, delete on public.studio_drafts to authenticated;
 grant insert on public.analytics_events to anon, authenticated;
 grant select on public.analytics_events to authenticated;
-grant usage, select on all sequences in schema public to authenticated;
-grant usage on sequence public.analytics_events_id_seq to anon;
+grant usage, select on sequence public.analytics_events_id_seq to anon, authenticated;
 
 -- Public image delivery; only the configured admin can upload, replace or delete.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
