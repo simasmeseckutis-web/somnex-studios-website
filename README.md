@@ -23,10 +23,10 @@ Supabase project: `ravuuzlpwschacmnumiz` (London).
 3. Open **SQL Editor**, create a new query, paste the complete `supabase-setup.sql` file and run it.
 4. Confirm the application tables exist: `site_content`, `studio_games`, `studio_news`, `studio_game_updates`, `studio_tasks`, `media_assets`, `studio_activity`, `studio_revisions`, `studio_drafts`, and `analytics_events`.
 5. In **Authentication → URL Configuration**, set Site URL to `https://somnex.studio` and add `https://somnex.studio/admin.html` to Redirect URLs.
-6. Disable public sign-ups. Enable Email + Password for the pre-created administrator. Enable MFA for the admin and the associated email account when available.
+6. Disable public sign-ups. Enable Email + Password for the pre-created administrator. Enable MFA for the admin and the associated email account when available. Turn on leaked-password protection in Supabase Auth security settings when available.
 7. Do not put a service-role key, secret key, database password or access token in this repository. The browser publishable key is public by design; RLS is the security boundary.
 
-The SQL script preserves the existing `site_content` row and migrates its featured project into `studio_games` if that table does not already contain the `featured-project` slug. It creates a public `somnex-media` Storage bucket with a 10 MB image limit and admin-only write policies.
+The SQL script preserves the existing `site_content` row and migrates its featured project into `studio_games` if that table does not already contain the `featured-project` slug. It creates a public `somnex-media` Storage bucket with a 10 MB image limit and admin-only write policies. The game-update policies include restrictive guards so legacy permissive policies cannot widen access; re-run the latest SQL file after merging to apply those guards to an existing table.
 
 **The SQL file in GitHub is not automatically executed against Supabase.** It must be reviewed and run in the Supabase SQL Editor (or through a connected Supabase integration).
 
