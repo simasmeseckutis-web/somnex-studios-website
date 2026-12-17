@@ -181,10 +181,17 @@ create policy "Admin manages tasks" on public.studio_tasks
 
 drop policy if exists "Public can read media metadata" on public.media_assets;
 drop policy if exists "Admin manages media metadata" on public.media_assets;
+drop policy if exists "Admin inserts media metadata" on public.media_assets;
+drop policy if exists "Admin updates media metadata" on public.media_assets;
+drop policy if exists "Admin deletes media metadata" on public.media_assets;
 create policy "Public can read media metadata" on public.media_assets
   for select to anon, authenticated using (true);
-create policy "Admin manages media metadata" on public.media_assets
-  for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+create policy "Admin inserts media metadata" on public.media_assets
+  for insert to authenticated with check (public.is_somnex_admin());
+create policy "Admin updates media metadata" on public.media_assets
+  for update to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+create policy "Admin deletes media metadata" on public.media_assets
+  for delete to authenticated using (public.is_somnex_admin());
 
 drop policy if exists "Admin reads activity" on public.studio_activity;
 drop policy if exists "Admin writes activity" on public.studio_activity;
