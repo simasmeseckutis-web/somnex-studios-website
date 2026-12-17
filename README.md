@@ -64,11 +64,11 @@ Email magic-link delivery depends on Supabase Auth email configuration and its c
 ### 6. Use the admin dashboard
 
 1. Open `https://somnex.studio/admin.html`.
-2. Enter the email of the pre-created administrator user.
-3. Open the one-time link in that email.
-4. Change game status, progress, description, hero copy or journal entry.
+2. Sign in with the pre-created administrator email and password (email/password provider must be enabled in Supabase Auth).
+3. Change the featured game status, progress, description, hero copy or journal entry.
+4. Draft changes are autosaved in this browser; use Preview before publishing.
 5. Press **PUBLISH CHANGES**. The public website reads the latest published content from Supabase.
-6. Use **EXPORT BACKUP JSON** occasionally to keep a local backup.
+6. Use **EXPORT BACKUP JSON** occasionally to keep a local content backup.
 
 ## Security model and limitations
 
