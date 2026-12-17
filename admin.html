@@ -1,520 +1,89 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09080d">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080d"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex,nofollow,noarchive">
-
-<title>SOMNEX / Secure Studio Control</title>
-
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css">
-
-<style>
-[hidden] {
-  display: none !important;
-}
-
-.admin-wrap {
-  width: min(900px,92%);
-  margin: 55px auto 90px;
-}
-
-.admin-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 35px;
-}
-
-.admin-top h1 {
-  font: 500 clamp(28px,5vw,45px) Cinzel,Georgia,serif;
-  margin: 12px 0;
-}
-
-.admin-note {
-  padding: 17px 20px;
-  border: 1px solid #9d7bd955;
-  background: #20182b;
-  color: #d7c8ec;
-  font-size: 12px;
-  line-height: 1.8;
-  margin-bottom: 25px;
-}
-
-.admin-card {
-  background: #111117;
-  border: 1px solid #ffffff20;
-  padding: 25px;
-  margin: 16px 0;
-}
-
-.admin-card h2 {
-  font: 500 20px Cinzel,Georgia,serif;
-  margin: 0 0 20px;
-}
-
-.field {
-  display: grid;
-  gap: 7px;
-  margin: 15px 0;
-}
-
-.field label {
-  font: 10px 'DM Mono',monospace;
-  letter-spacing: .12em;
-  color: #b99af3;
-  text-transform: uppercase;
-}
-
-.field input,
-.field textarea,
-.field select {
-  width: 100%;
-  padding: 12px;
-  background: #09090e;
-  color: #f2eff7;
-  border: 1px solid #ffffff2a;
-  border-radius: 2px;
-  font: 13px Manrope,Arial;
-}
-
-.field textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.field input:focus,
-.field textarea:focus,
-.field select:focus {
-  outline: 1px solid #b99af3;
-}
-
-.field small {
-  color: #8f8799;
-  font-size: 11px;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.admin-btn {
-  border: 1px solid #b99af388;
-  background: transparent;
-  color: #eee7f6;
-  padding: 12px 16px;
-  font: 10px 'DM Mono',monospace;
-  letter-spacing: .1em;
-  cursor: pointer;
-}
-
-.admin-btn.primary {
-  background: #b99af3;
-  color: #100d16;
-  border-color: #b99af3;
-}
-
-.admin-btn:hover {
-  filter: brightness(1.12);
-}
-
-.range-row {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-
-.range-row input {
-  flex: 1;
-}
-
-.range-row output {
-  color: #c6a9f6;
-  font: 18px 'DM Mono',monospace;
-  min-width: 50px;
-}
-
-.saved {
-  color: #b99af3;
-  font: 11px 'DM Mono',monospace;
-  min-height: 20px;
-  overflow-wrap: anywhere;
-}
-
-.admin-back {
-  color: #b99af3;
-  font: 10px 'DM Mono',monospace;
-}
-
-.admin-footer {
-  color: #7d7587;
-  font-size: 11px;
-  line-height: 1.7;
-  margin-top: 25px;
-}
-
-.login-card {
-  max-width: 520px;
-  margin: 50px auto;
-}
-
-.login-card p {
-  color: #a9a1b3;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.signed {
-  font: 10px 'DM Mono',monospace;
-  color: #a99abf;
-  overflow-wrap: anywhere;
-}
-
-@media(max-width:600px) {
-  .admin-card {
-    padding: 18px;
-  }
-
-  .admin-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-</style>
+<title>SOMNEX / Studio Control</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./admin-pro.css">
 </head>
-
 <body>
-
-<div class="grain"></div>
-
+<div class="ambient"></div>
 <header class="topbar">
-  <a class="brand" href="./index.html">
-    <img src="./assets/somnex-mark.svg" class="mark" alt="">
-    <span>
-      <b>SOMNEX</b>
-      <small>STUDIOS</small>
-    </span>
-  </a>
-
-  <a class="admin-back" href="./index.html">
-    ← VIEW WEBSITE
-  </a>
+  <a class="brand" href="./index.html"><img src="./somnex-mark.svg" alt=""><span><b>SOMNEX</b><small>STUDIOS</small></span></a>
+  <div class="top-actions"><span class="system-state" id="systemState"><i></i> CONNECTING</span><button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button><a class="back-link" href="./index.html">VIEW WEBSITE ↗</a></div>
 </header>
-
-<main class="admin-wrap">
-
-  <div class="admin-top">
-    <div>
-      <p class="eyebrow-small">
-        RESTRICTED WORKSPACE · AUTHENTICATED ACCESS
-      </p>
-
-      <h1>STUDIO CONTROL</h1>
-
-      <p style="color:#9e96aa;font-size:13px">
-        Manage the public project information.
-      </p>
+<main class="shell">
+  <section class="login-view" id="loginView" hidden>
+    <div class="login-card">
+      <div class="eyebrow">RESTRICTED WORKSPACE / AUTHENTICATED ACCESS</div>
+      <h1>STUDIO<br><em>CONTROL.</em></h1>
+      <p>Sign in with the pre-created SOMNEX administrator account.</p>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-btn" type="submit">SECURE SIGN IN <span>↗</span></button>
+      </form>
+      <p class="hint">Public registration is not available. Access is enforced by Supabase Authentication and database RLS.</p>
     </div>
-
-    <span class="tag">SECURE ADMIN</span>
-  </div>
-
-  <div class="admin-note">
-    <b>Protected publishing:</b>
-    Sign-in uses Supabase email and password authentication.
-    Database Row Level Security allows writes only from the
-    configured administrator UUID. The browser key is public
-    by design and cannot bypass database policies.
-    Never add a Supabase service-role key, GitHub token or
-    password to this repository.
-  </div>
-
-  <!-- SETUP WARNING -->
-
-  <div id="setupWarning" class="admin-card" hidden>
-    <h2>One-time security setup required</h2>
-
-    <p style="color:#b9b1c2;line-height:1.8">
-      The secure admin is not enabled yet. Create a Supabase
-      project, configure the administrator UUID, run the
-      security SQL and fill in supabase-config.js.
-    </p>
-  </div>
-
-  <!-- LOGIN -->
-
-  <section id="loginPanel" class="admin-card login-card" hidden>
-
-    <h2>Administrator sign in</h2>
-
-    <p>
-      Sign in using your pre-created administrator email
-      and password. Public sign-ups should remain disabled.
-    </p>
-
-    <form id="loginForm">
-
-      <div class="field">
-        <label for="adminEmail">Admin email</label>
-
-        <input
-          id="adminEmail"
-          type="email"
-          autocomplete="username"
-          required
-          placeholder="Your admin email"
-        >
-      </div>
-
-      <div class="field">
-        <label for="adminPassword">Password</label>
-
-        <input
-          id="adminPassword"
-          type="password"
-          autocomplete="current-password"
-          required
-          placeholder="Your admin password"
-        >
-      </div>
-
-      <button class="admin-btn primary" type="submit">
-        SECURE SIGN IN
-      </button>
-
-    </form>
-
   </section>
-
-  <!-- EDITOR -->
-
-  <section id="editorPanel" hidden>
-
-    <div class="admin-card">
-
-      <b>Authenticated as</b>
-
-      <p class="signed" id="signedInAs"></p>
-
-      <p
-        id="notAdmin"
-        hidden
-        style="color:#ff9b9b"
-      >
-        This account is not the configured administrator.
-        Editing is disabled by the database security policy.
-      </p>
-
-      <button
-        class="admin-btn"
-        id="logout"
-        type="button"
-      >
-        SIGN OUT
-      </button>
-
+  <section id="setupView" class="notice-card" hidden><h2>Supabase setup required</h2><p>Check <code>supabase-config.js</code>, the administrator UID and the SQL policies before enabling the studio workspace.</p></section>
+  <section id="workspace" hidden>
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>◫</span> Dashboard <kbd>G D</kbd></button>
+      <button class="nav-item" data-view="game"><span>◇</span> Game Manager <kbd>G G</kbd></button>
+      <button class="nav-item" data-view="content"><span>▤</span> Content Manager <kbd>G C</kbd></button>
+      <button class="nav-item" data-view="media"><span>▧</span> Media Manager</button>
+      <button class="nav-item" data-view="news"><span>▣</span> News & Updates</button>
+      <button class="nav-item" data-view="updates"><span>↻</span> Game Updates</button>
+      <button class="nav-item" data-view="tasks"><span>☑</span> Tasks</button>
+      <button class="nav-item" data-view="analytics"><span>⌁</span> Analytics</button>
+      <button class="nav-item" data-view="system"><span>⚙</span> System & Security</button>
+      <div class="sidebar-bottom"><div class="user-chip"><span class="avatar">S</span><span><b>Studio Admin</b><small id="userEmail"></small></span></div><button id="signOut" class="signout">SIGN OUT ↗</button></div>
+    </aside>
+    <div class="main-area">
+      <div class="page-head"><div><div class="eyebrow" id="crumb">OVERVIEW / COMMAND CENTER</div><h1 id="pageTitle">DASHBOARD<span>.</span></h1></div><div class="head-actions"><button class="quiet-btn" id="notificationOpen">♧ NOTIFICATIONS</button><button class="quiet-btn" id="commandOpen">⌘ SEARCH / COMMAND <kbd>Ctrl K</kbd></button><button class="primary-btn compact" id="publishTop">PUBLISH CHANGES ↗</button></div></div>
+      <div class="notice-strip" id="notice" role="status">Connecting to your studio workspace…</div>
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><h2>Welcome back.</h2><p>Your studio at a glance. Data below comes from the connected content record and current browser session.</p></div><div class="welcome-tools"><span class="date-stamp" id="today"></span><button class="quiet-btn" id="dashboardCompact">COMPACT VIEW</button></div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>CONTENT RECORD</span><strong id="statContent">—</strong><small>Supabase site_content</small></article>
+          <article class="stat-card"><span>GAME STATUS</span><strong class="status-value" id="statStatus">—</strong><small>Current featured project</small></article>
+          <article class="stat-card"><span>PROGRESS VALUE</span><strong id="statProgress">—</strong><small>Manually maintained estimate</small></article>
+          <article class="stat-card"><span>LAST PUBLISHED</span><strong class="small-value" id="statUpdated">Unknown</strong><small>Database timestamp</small></article>
+          <article class="stat-card"><span>GAMES</span><strong id="dashGames">—</strong><small>Database records</small></article>
+          <article class="stat-card"><span>NEWS POSTS</span><strong id="dashNews">—</strong><small>Drafts + published</small></article>
+          <article class="stat-card"><span>GAME UPDATES</span><strong id="dashGameUpdates">—</strong><small>Changelog entries</small></article>
+          <article class="stat-card"><span>OPEN TASKS</span><strong id="dashTasks">—</strong><small>Not completed</small></article>
+          <article class="stat-card"><span>MEDIA ASSETS</span><strong id="dashMedia">—</strong><small>Storage metadata</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">01 / CURRENT PROJECT</span><h3 id="dashGameTitle">Loading project…</h3></div><button class="text-btn" data-go="game">MANAGE ↗</button></div><p id="dashGameDescription" class="muted"></p><div class="progress-meta"><span>PROJECT PROGRESS</span><b id="dashProgress">—</b></div><div class="progress-track"><span id="dashBar"></span></div><div class="panel-foot"><span id="dashGameStatus">—</span><span>LIVE CONTENT</span></div></article>
+          <article class="panel"><div class="panel-head"><div><span class="eyebrow">02 / QUICK ACTIONS</span><h3>Studio shortcuts</h3></div></div><div class="quick-actions"><button data-go="content">✎ <span><b>Edit website content</b><small>Headlines, descriptions, journal</small></span> ↗</button><button id="previewQuick">◉ <span><b>Preview draft</b><small>See changes before publishing</small></span> ↗</button><button id="exportQuick">⇩ <span><b>Export backup</b><small>Download current content JSON</small></span> ↗</button></div></article>
+          <article class="panel wide"><div class="panel-head"><div><span class="eyebrow">03 / ACTIVITY</span><h3>Recent browser activity</h3></div><span class="local-tag">LOCAL HISTORY</span></div><div id="activityList" class="activity-list"><p class="muted">No activity recorded in this browser yet.</p></div></article>
+        </div>
+      </section>
+      <section class="view" id="view-game">
+        <div class="section-intro"><span class="eyebrow">PROJECT / FEATURED GAME</span><h2>Game Manager</h2><p>Manage multiple projects, publish selected titles and maintain release information.</p></div>
+        <div class="panel form-panel"><div class="field-grid"><label>Game title<input data-field="gameTitle"></label><label>Short subtitle<input data-field="gameSubtitle"></label><label>Genre<input data-field="genre"></label><label>Engine<input data-field="engine"></label><label>Platform<input data-field="platform"></label><label>Game status<select data-field="status"><option>CONCEPT</option><option>IN DEVELOPMENT</option><option>PROTOTYPE</option><option>PLAYTESTING</option><option>RELEASED</option><option>ON HOLD</option></select></label></div><label>Game description<textarea data-field="gameDescription" rows="5"></textarea></label><div class="field-grid"><label>Progress estimate <output id="progressOutput">10%</output><input data-field="progress" type="range" min="0" max="100"></label><label>Progress note<textarea data-field="progressNote" rows="3"></textarea></label></div><div class="form-actions"><span class="save-state" id="saveState">No unsaved changes</span><button class="quiet-btn" id="undoBtn">↶ UNDO</button><button class="quiet-btn" id="redoBtn">↷ REDO</button><button class="primary-btn" id="publishGame">PUBLISH GAME ↗</button></div></div>
+        <div class="panel form-panel" id="gamesManager"><div class="panel-head"><div><span class="eyebrow">DATABASE / MULTI-PROJECT</span><h3>All studio games</h3></div><button class="primary-btn compact" id="newGame">+ NEW GAME</button></div><div id="gamesList" class="data-list"><p class="muted">Loading games…</p></div><div id="gameEditor" class="editor-box" hidden></div></div>
+      </section>
+      <section class="view" id="view-content">
+        <div class="section-intro"><span class="eyebrow">WEBSITE / CONTENT EDITOR</span><h2>Content Manager</h2><p>Changes are saved as a local draft automatically. Publishing writes the complete content record to Supabase.</p></div>
+        <div class="panel form-panel"><div class="field-grid"><label>Studio tagline<input data-field="tagline"></label><label>Hero headline<input data-field="heroTitle"></label><label>Hero description<textarea data-field="heroText" rows="3"></textarea></label><label>Journal title<input data-field="devlogTitle"></label><label>Journal entry<textarea data-field="devlogText" rows="4"></textarea></label><label>Contact section text<textarea data-field="contactText" rows="3"></textarea></label><label>Studio manifesto<input data-field="manifestoText"></label><label>Public contact email<input data-field="contactEmail" type="email"></label></div><div class="form-actions"><span class="save-state" id="contentSaveState">Autosave enabled</span><button class="quiet-btn" id="previewBtn">◉ PREVIEW DRAFT</button><button class="primary-btn" id="publishContent">PUBLISH CONTENT ↗</button></div></div>
+      </section>
+      <section class="view" id="view-media"><div class="section-intro"><span class="eyebrow">ASSETS / LIBRARY</span><h2>Media Manager</h2><p>Upload images to the SOMNEX public media bucket. The bucket and access policies are created by the database migration.</p></div><div class="panel form-panel"><form id="mediaForm"><div class="field-grid"><label>Choose image<input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label><label>Category<select id="mediaCategory"><option value="general">General</option><option value="game-cover">Game cover</option><option value="gallery">Gallery</option><option value="news">News</option><option value="brand">Brand</option></select></label><label>Alt text<input id="mediaAlt" maxlength="180" placeholder="Describe the image"></label></div><button class="primary-btn" type="submit">UPLOAD MEDIA ↗</button><span id="mediaUploadState" class="save-state">Max 10 MB · JPG, PNG, WebP, GIF, AVIF</span></form></div><div class="panel form-panel"><div class="panel-head"><h3>Media library</h3><span id="mediaCount" class="local-tag">0 FILES</span></div><div id="mediaGrid" class="media-grid"><p class="muted">Loading media…</p></div></div></section>
+      <section class="view" id="view-analytics"><div class="section-intro"><span class="eyebrow">INSIGHTS / FIRST-PARTY EVENTS</span><h2>Analytics</h2><p>Anonymous page-view events collected by the public website. No visitor identities or IP addresses are stored.</p></div><div class="head-actions"><select id="analyticsRange" class="quiet-select"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button class="quiet-btn" id="refreshAnalytics">↻ REFRESH</button></div><div class="stat-grid"><article class="stat-card"><span>PAGE VIEWS</span><strong id="analyticsViews">—</strong><small>Real recorded events</small></article><article class="stat-card"><span>ACTIVE SESSIONS</span><strong id="analyticsSessions">—</strong><small>Anonymous session IDs</small></article><article class="stat-card"><span>TOP PAGE</span><strong id="analyticsTopPage" class="small-value">—</strong><small>Most viewed path</small></article><article class="stat-card"><span>PERIOD</span><strong id="analyticsPeriod">30 DAYS</strong><small id="analyticsStatus">Waiting for migration</small></article></div><div class="panel form-panel"><div class="panel-head"><h3>Traffic over time</h3><span class="local-tag">PAGE VIEWS / DAY</span></div><div id="analyticsChart" class="analytics-chart"><p class="muted">No analytics data loaded.</p></div></div></section>
+      <section class="view" id="view-system"><div class="section-intro"><span class="eyebrow">INFRASTRUCTURE / ACCESS</span><h2>System & Security</h2><p>Live checks are limited to services this browser can verify safely.</p></div><div class="system-grid"><article class="panel"><span class="eyebrow">SUPABASE CLIENT</span><h3 id="supabaseStatus">Checking…</h3><p class="muted" id="supabaseDetail">Database access has not been tested.</p></article><article class="panel"><span class="eyebrow">ADMIN IDENTITY</span><h3 id="adminStatus">Checking…</h3><p class="muted" id="adminDetail"></p></article><article class="panel"><span class="eyebrow">DATABASE POLICY</span><h3>RLS required</h3><p class="muted">Client-side role checks are not a security boundary. Writes must be enforced by Supabase Row Level Security.</p></article><article class="panel"><span class="eyebrow">BACKUP</span><h3>Manual JSON export</h3><p class="muted">Export the currently loaded content record. This is not a full database backup.</p><button class="quiet-btn" id="exportSystem">EXPORT CONTENT JSON ↓</button></article></div><div class="panel"><div class="panel-head"><h3>Workspace controls</h3></div><div class="quick-actions"><button id="reloadData">↻ <span><b>Reload published content</b><small>Discard local draft and fetch the database record</small></span> ↗</button><button id="clearDraft">⌫ <span><b>Clear local draft</b><small>Remove draft stored in this browser</small></span> ↗</button></div></div><div class="panel form-panel"><div class="panel-head"><h3>Revision history</h3><span class="local-tag">SERVER SNAPSHOTS</span></div><div id="revisionList" class="data-list"><p class="muted">Loading revisions…</p></div></div><div class="panel form-panel"><div class="panel-head"><h3>Administrator activity</h3><span class="local-tag">DATABASE AUDIT</span></div><div id="serverActivity" class="activity-list"><p class="muted">Loading activity…</p></div></div></section>
+      <section class="view" id="view-news"><div class="section-intro"><span class="eyebrow">PUBLISHING / STUDIO JOURNAL</span><h2>News & Updates</h2><p>Create drafts, preview announcements and publish them to the public website.</p></div><div class="panel form-panel"><div class="panel-head"><h3>News library</h3><button class="primary-btn compact" id="newNews">+ NEW POST</button></div><div id="newsList" class="data-list"><p class="muted">Loading news…</p></div><div id="newsEditor" class="editor-box" hidden></div></div></section><section class="view" id="view-updates"><div class="section-intro"><span class="eyebrow">PROJECT / CHANGELOG</span><h2>Game Update History</h2><p>Publish development logs and patch notes linked to a specific game.</p></div><div class="panel form-panel"><div class="panel-head"><h3>Game updates</h3><button class="primary-btn compact" id="newGameUpdate">+ NEW UPDATE</button></div><div id="gameUpdateList" class="data-list"><p class="muted">Loading game updates…</p></div><div id="gameUpdateEditor" class="editor-box" hidden></div></div></section><section class="view" id="view-tasks"><div class="section-intro"><span class="eyebrow">OPERATIONS / STUDIO PLANNING</span><h2>Project Tasks</h2><p>Track production tasks, priorities and deadlines.</p></div><div class="panel form-panel"><form id="taskForm"><div class="field-grid"><label>Task title<input id="taskTitle" maxlength="160" required></label><label>Priority<select id="taskPriority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label><label>Due date<input id="taskDue" type="date"></label></div><label>Description<textarea id="taskDescription" rows="2"></textarea></label><button class="primary-btn" type="submit">ADD TASK +</button></form></div><div class="panel form-panel"><div class="panel-head"><h3>Task board</h3><span id="taskCount" class="local-tag">0 TASKS</span></div><div id="taskList" class="data-list"><p class="muted">Loading tasks…</p></div></div></section><footer class="workspace-footer"><span>SOMNEX STUDIOS / CONTROL CENTER</span><span id="footerState">SESSION PROTECTED BY SUPABASE AUTH</span></footer>
     </div>
-
-    <form id="editor">
-
-      <!-- PROJECT IDENTITY -->
-
-      <section class="admin-card">
-
-        <h2>01 / Project identity</h2>
-
-        <div class="field">
-          <label for="gameTitle">Game title</label>
-          <input id="gameTitle" name="gameTitle">
-        </div>
-
-        <div class="field">
-          <label for="gameSubtitle">Short subtitle</label>
-          <input id="gameSubtitle" name="gameSubtitle">
-        </div>
-
-        <div class="field">
-          <label for="gameDescription">Game description</label>
-          <textarea id="gameDescription" name="gameDescription"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="genre">Genre</label>
-          <input id="genre" name="genre">
-        </div>
-
-        <div class="field">
-          <label for="engine">Engine</label>
-          <input id="engine" name="engine">
-        </div>
-
-        <div class="field">
-          <label for="platform">Platform</label>
-          <input id="platform" name="platform">
-        </div>
-
-      </section>
-
-      <!-- DEVELOPMENT STATUS -->
-
-      <section class="admin-card">
-
-        <h2>02 / Live development status</h2>
-
-        <div class="field">
-          <label for="status">Game status</label>
-
-          <select id="status" name="status">
-            <option>CONCEPT</option>
-            <option>IN DEVELOPMENT</option>
-            <option>PROTOTYPE</option>
-            <option>PLAYTESTING</option>
-            <option>RELEASED</option>
-            <option>ON HOLD</option>
-          </select>
-        </div>
-
-        <div class="field">
-
-          <label for="progress">
-            Progress percentage
-          </label>
-
-          <div class="range-row">
-
-            <input
-              id="progress"
-              name="progress"
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-            >
-
-            <output id="progressOutput">10%</output>
-
-          </div>
-
-          <small>
-            Use an honest estimate. This is a visual progress
-            indicator, not an independently verified metric.
-          </small>
-
-        </div>
-
-        <div class="field">
-          <label for="progressNote">Progress note</label>
-          <textarea id="progressNote" name="progressNote"></textarea>
-        </div>
-
-      </section>
-
-      <!-- HOMEPAGE AND JOURNAL -->
-
-      <section class="admin-card">
-
-        <h2>03 / Homepage and journal</h2>
-
-        <div class="field">
-          <label for="heroTitle">Hero headline</label>
-          <input id="heroTitle" name="heroTitle">
-        </div>
-
-        <div class="field">
-          <label for="heroText">Hero description</label>
-          <textarea id="heroText" name="heroText"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="devlogTitle">Latest journal title</label>
-          <input id="devlogTitle" name="devlogTitle">
-        </div>
-
-        <div class="field">
-          <label for="devlogText">Latest journal text</label>
-          <textarea id="devlogText" name="devlogText"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="contactText">Contact section text</label>
-          <textarea id="contactText" name="contactText"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="contactEmail">
-            Public contact email (optional)
-          </label>
-
-          <input
-            id="contactEmail"
-            name="contactEmail"
-            type="email"
-            placeholder="hello@somnex.studio"
-          >
-        </div>
-
-      </section>
-
-      <!-- ACTIONS -->
-
-      <div class="actions">
-
-        <button
-          class="admin-btn primary"
-          type="button"
-          id="saveRemote"
-        >
-          PUBLISH CHANGES
-        </button>
-
-        <button
-          class="admin-btn"
-          type="button"
-          id="download"
-        >
-          EXPORT BACKUP JSON
-        </button>
-
-        <button
-          class="admin-btn"
-          type="button"
-          id="reset"
-        >
-          RELOAD PUBLISHED VERSION
-        </button>
-
-      </div>
-
-    </form>
-
   </section>
-
-  <p
-    class="saved"
-    id="message"
-    aria-live="polite"
-  ></p>
-
-  <p class="admin-footer">
-    Security is enforced by Supabase Row Level Security,
-    not by hiding this URL or relying on front-end checks.
-    Keep admin sign-ups disabled and protect the administrator
-    email account with MFA. GitHub repository write access
-    remains separate from this website admin.
-  </p>
-
 </main>
-
-<script src="./supabase-config.js"></script>
-<script src="./admin.js"></script>
-
-</body>
-</html>
+<div class="command-overlay" id="commandOverlay" hidden><div class="command-box"><div class="command-search"><span>⌕</span><input id="commandInput" placeholder="Search pages and actions…" autocomplete="off"><kbd>ESC</kbd></div><div id="commandResults"></div></div></div>
+<div class="command-overlay" id="notificationOverlay" hidden><div class="command-box"><div class="command-search"><b>STUDIO NOTIFICATIONS</b><button class="quiet-btn" id="closeNotifications">CLOSE ✕</button></div><div id="notificationList"></div></div></div>
+<div class="preview-overlay" id="previewOverlay" hidden><div class="preview-window"><div class="preview-head"><b>DRAFT PREVIEW</b><button id="closePreview" class="quiet-btn">CLOSE ✕</button></div><div id="previewBody" class="preview-body"></div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./supabase-config.js"></script><script src="./admin-pro.js"></script>
+</body></html>

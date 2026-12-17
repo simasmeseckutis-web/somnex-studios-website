@@ -1,85 +1,90 @@
-# SOMNEX STUDIOS — V4
+# SOMNEX STUDIOS
 
-A cinematic, responsive studio website for GitHub Pages with an authenticated admin dashboard backed by Supabase Row Level Security.
+A static, responsive studio website hosted on GitHub Pages, with a Supabase-backed administration workspace.
 
-## What's included
+## Repository layout
 
-- `index.html`, `styles.css`, `app.js` — public studio website and motion design.
-- `assets/somnex-mark.svg`, `assets/favicon.svg` — original vector studio emblem and favicon.
-- `content.json` — safe public fallback content.
-- `admin.html`, `admin.js` — email magic-link admin dashboard; no client-side password or GitHub token.
-- `supabase-config.js` — public Supabase URL, anon/publishable key and admin Auth UID placeholders.
-- `supabase-setup.sql` — database table, grants and RLS policies.
+- `index.html`, `styles.css`, `app.js` — public website and dynamic published content.
+- `admin.html`, `admin-pro.css`, `admin-pro.js` — authenticated studio control panel.
+- `admin.js` — retained legacy editor; the public admin entry point uses `admin-pro.js`.
+- `content.json` — safe fallback content when Supabase is unavailable.
+- `supabase-config.js` — public project URL, publishable key and configured administrator Auth UID.
+- `supabase-setup.sql` — idempotent database, RLS, Storage and analytics migration.
+- `somnex-mark.svg`, `favicon.svg`, `CNAME` — brand assets and custom domain.
+- `scripts/validate.mjs` — static project checks.
+- `.github/workflows/validate.yml` — JavaScript, content and project validation on pushes and pull requests.
 
-## IMPORTANT: finish secure admin setup before using it
+## Supabase setup — required once
 
-The public website works without Supabase and will use `content.json`. The admin intentionally remains disabled until Supabase is configured. Do not skip the database policy setup.
+Supabase project: `ravuuzlpwschacmnumiz` (London).
 
-### 1. Create a Supabase project
+1. Open Supabase **Authentication → Users** and verify that the administrator account exists.
+2. Confirm its Auth UID is exactly the value in `supabase-config.js` (`ADMIN_USER_ID`) and in `supabase-setup.sql`. If it differs, update both before running the migration.
+3. Open **SQL Editor**, create a new query, paste the complete `supabase-setup.sql` file and run it.
+4. Confirm the application tables exist: `site_content`, `studio_games`, `studio_news`, `studio_game_updates`, `studio_tasks`, `media_assets`, `studio_activity`, `studio_revisions`, `studio_drafts`, and `analytics_events`.
+5. In **Authentication → URL Configuration**, set Site URL to `https://somnex.studio` and add `https://somnex.studio/admin.html` to Redirect URLs.
+6. Disable public sign-ups. Enable Email + Password for the pre-created administrator. Enable MFA for the admin and the associated email account when available. Turn on leaked-password protection in Supabase Auth security settings when available.
+7. Do not put a service-role key, secret key, database password or access token in this repository. The browser publishable key is public by design; RLS is the security boundary.
 
-1. Create a project at https://supabase.com/.
-2. In **Authentication → Users**, create/invite your own administrator user using an email address you control. Do not enable public sign-ups.
-3. Open that user and copy the **User UID** (UUID). This is the one account allowed to publish site changes.
-4. In **Project Settings → API**, copy the Project URL and the anon/publishable key. Never copy the `service_role` or secret key into this website.
+The SQL script preserves the existing `site_content` row and migrates its featured project into `studio_games` if that table does not already contain the `featured-project` slug. It creates a public `somnex-media` Storage bucket with a 10 MB image limit and admin-only write policies. The game-update policies include restrictive guards so legacy permissive policies cannot widen access; re-run the latest SQL file after merging to apply those guards to an existing table.
 
-### 2. Create the secure database
+**The SQL file in GitHub is not automatically executed against Supabase.** It must be reviewed and run in the Supabase SQL Editor (or through a connected Supabase integration).
 
-1. Open **SQL Editor → New query** in Supabase.
-2. Open `supabase-setup.sql` from this package.
-3. Replace BOTH occurrences of `YOUR_ADMIN_USER_UUID` with the exact Auth User UID copied above.
-4. Run the SQL.
+## Admin workspace
 
-The script enables Row Level Security. Visitors can read the public content row; only the one matching Auth UID can insert/update it. There is deliberately no delete policy or delete grant. A front-end check is only for usability; the database policy is the actual security boundary.
+Open `https://somnex.studio/admin.html` and sign in with the pre-created administrator email and password.
 
-### 3. Configure the website
+Modules:
+- **Dashboard:** live counts from Supabase, current featured project and recent activity.
+- **Game Manager:** multi-game create, edit, publish/unpublish and delete; cover image and trailer URLs; release date; status and progress.
+- **Content Manager:** homepage text and featured project copy, local/server draft autosave, preview, undo/redo and publish.
+- **News & Updates:** draft and publish studio announcements.\n- **Game Update History:** publish game-specific development logs and patch notes.
+- **Media Manager:** upload supported images to Supabase Storage, browse/copy public URLs and delete assets.
+- **Analytics:** anonymous first-party page views, date range, daily chart, active anonymous sessions and popular paths.
+- **Project Tasks:** task creation, priority, due date and status.
+- **System & Security:** Supabase connection check, Storage check, admin identity, revision snapshots, activity history and JSON export.
+- **Command palette:** `Ctrl+K`; navigation shortcuts `G` then `D/G/C/N/T`.
 
-Edit `supabase-config.js` and replace:
+### Data and privacy notes
 
-- `PASTE_YOUR_SUPABASE_PROJECT_URL_HERE` with your Supabase Project URL.
-- `PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE` with the anon/publishable key.
-- `PASTE_YOUR_SUPABASE_AUTH_USER_UUID_HERE` with the same Auth User UID used in SQL.
+- Public pages read only published games and news. Draft records remain restricted by RLS.
+- Analytics records page path, referring hostname and a random browser-session identifier. It does not intentionally collect names, email addresses or IP addresses. The database/network provider may still process standard request metadata.
+- Analytics only begins recording after the migration is applied and the public site has been visited.
+- Browser drafts are cached locally and synced to the admin-only `studio_drafts` table when available.
+- Revision history and activity are database-backed, but they are application audit records, not an immutable compliance-grade audit system.
+- JSON export is an application-level export of rows visible to the admin. It is not a full PostgreSQL backup. Use Supabase's backup/export facilities for full database recovery.
+- A client-side administrator UID check is a convenience only. The RLS policies and Storage object policies enforce access on the server.
 
-The anon/publishable key is intended for browser use. It is safe only because RLS is enabled and correctly configured. Never put a Supabase `service_role` key, database password, GitHub Personal Access Token, or other secret in this repository.
+## GitHub Pages and custom domain
 
-### 4. Configure Supabase Auth URLs
+The repository includes `CNAME` for `somnex.studio`. Keep that file in the repository. GitHub Pages must be configured to publish the intended branch/root folder. Verify DNS, HTTPS enforcement and deployment status in **Repository → Settings → Pages** after merging.
 
-In **Authentication → URL Configuration**:
+The clean canonical URL is `https://somnex.studio/`. The `/index.html` path is also a valid static-file URL; it is not a security issue. The canonical link tells search engines to prefer the clean root URL.
 
-- Set Site URL to `https://somnex.studio`.
-- Add `https://somnex.studio/admin.html` to the Redirect URLs allowlist.
-- If you also test the GitHub Pages URL, add `https://simasmeseckutis-web.github.io/somnex-studios-website/admin.html` as a separate redirect URL.
-- Keep public sign-ups disabled. Use only the administrator user you created.
-- Enable MFA for the administrator account if available, and secure the email account with MFA too.
+## Local validation
 
-Email magic-link delivery depends on Supabase Auth email configuration and its current project limits. Configure a custom SMTP provider before relying on it for production use.
+Requires Node.js 22+ and Python 3.
 
-### 5. Deploy to GitHub Pages
+```bash
+node --check app.js
+node --check admin.js
+node --check admin-pro.js
+node scripts/validate.mjs
+python -m json.tool content.json
+```
 
-1. Extract this ZIP.
-2. Upload/replace the V4 files in the root of your existing `somnex-studios-website` repository.
-3. Keep the existing `CNAME` file if present; it should contain `somnex.studio`.
-4. Commit to `main` and wait for GitHub Pages deployment.
-5. Open `https://somnex.studio/` and `https://somnex.studio/admin.html`.
+GitHub Actions runs these checks automatically on pull requests and pushes to the configured branches.
 
-### 6. Use the admin dashboard
+## Deployment checklist
 
-1. Open `https://somnex.studio/admin.html`.
-2. Enter the email of the pre-created administrator user.
-3. Open the one-time link in that email.
-4. Change game status, progress, description, hero copy or journal entry.
-5. Press **PUBLISH CHANGES**. The public website reads the latest published content from Supabase.
-6. Use **EXPORT BACKUP JSON** occasionally to keep a local backup.
+- [ ] Verify Auth UID against the actual Supabase Auth user.
+- [ ] Review and execute `supabase-setup.sql` in Supabase.
+- [ ] Confirm all nine application tables and the `somnex-media` bucket exist.
+- [ ] Confirm email/password sign-in and admin RLS policies.
+- [ ] Upload a test image and verify public read / admin-only write.
+- [ ] Publish a test game and news post; confirm the public site renders them.
+- [ ] Visit the public site and confirm page-view events arrive.
+- [ ] Run GitHub Actions validation.
+- [ ] Confirm GitHub Pages deployment and custom-domain HTTPS.
+- [ ] Remove test content and take a Supabase backup.
 
-## Security model and limitations
-
-- The admin URL is not secret and does not need to be hidden. Authentication and database RLS protect publishing.
-- The Supabase anon/publishable key is public by design. RLS policies are what prevent unauthorized writes.
-- Only the Auth UID hard-coded into the SQL policies can change the content row. A different signed-in user cannot publish, even if they modify the browser JavaScript.
-- This dashboard edits public website content only. It does not grant GitHub repository access and cannot modify source code or deploy new files.
-- GitHub repository access should use a unique password/passkey, MFA, and carefully reviewed collaborators/tokens. Never share your GitHub session or tokens.
-- GitHub Pages is static hosting; it does not execute server-side code. Do not assume it supports custom response headers such as `_headers`.
-- No system can promise that a website is impossible to attack. Keep Supabase and email accounts protected, review Auth users, and rotate credentials if compromised.
-
-## Images
-
-The gallery deliberately uses designed placeholders, not invented gameplay screenshots. Replace them with real Unity screenshots when ready. Use compressed WebP/JPG and descriptive alt text.

@@ -1,0 +1,31 @@
+name: SOMNEX validation
+on:
+  push:
+    branches: [main, upgrade/ultimate-pro-audit]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check admin.js
+          node --check admin-pro.js
+      - name: Validate project structure and security declarations
+        run: node scripts/validate.mjs
+      - name: Validate public content JSON
+        run: python -m json.tool content.json > /dev/null
+      - name: Check whitespace errors
+        run: git diff --check
