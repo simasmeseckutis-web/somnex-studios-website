@@ -141,6 +141,8 @@ create index if not exists studio_games_public_order_idx
   on public.studio_games (is_published, is_featured desc, sort_order, created_at desc);
 create index if not exists studio_news_public_order_idx
   on public.studio_news (status, published_at desc);
+create index if not exists studio_game_updates_order_idx
+  on public.studio_game_updates (game_id, status, published_at desc);
 create index if not exists studio_tasks_status_idx on public.studio_tasks (status, priority);
 create index if not exists studio_activity_created_idx on public.studio_activity (created_at desc);
 create index if not exists studio_revisions_entity_idx on public.studio_revisions (entity_type, entity_id, created_at desc);
