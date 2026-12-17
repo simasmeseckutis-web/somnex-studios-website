@@ -1,6 +1,6 @@
 -- SOMNEX STUDIOS secure content store
 -- 1) Create the admin user in Supabase Authentication first.
--- 2) Replace YOUR_ADMIN_USER_UUID below with that user's Auth UID.
+-- 2) Replace 64581f3a-7c17-478d-87c9-aa8499a6135a below with that user's Auth UID.
 -- 3) Run this whole script in Supabase SQL Editor.
 
 create table if not exists public.site_content (
@@ -23,14 +23,14 @@ drop policy if exists "SOMNEX admin can insert content" on public.site_content;
 create policy "SOMNEX admin can insert content"
   on public.site_content for insert
   to authenticated
-  with check (auth.uid() = 'YOUR_ADMIN_USER_UUID'::uuid and id = 'main');
+  with check (auth.uid() = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid and id = 'main');
 
 drop policy if exists "SOMNEX admin can update content" on public.site_content;
 create policy "SOMNEX admin can update content"
   on public.site_content for update
   to authenticated
-  using (auth.uid() = 'YOUR_ADMIN_USER_UUID'::uuid and id = 'main')
-  with check (auth.uid() = 'YOUR_ADMIN_USER_UUID'::uuid and id = 'main');
+  using (auth.uid() = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid and id = 'main')
+  with check (auth.uid() = '64581f3a-7c17-478d-87c9-aa8499a6135a'::uuid and id = 'main');
 
 -- Explicit table privileges: visitors can read; authenticated users can attempt
 -- writes, but RLS above still restricts those writes to the one admin UUID.
