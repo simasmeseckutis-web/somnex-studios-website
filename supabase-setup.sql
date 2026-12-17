@@ -77,6 +77,14 @@ create table if not exists public.studio_game_updates (
   updated_at timestamptz not null default now()
 );
 
+alter table public.studio_game_updates add column if not exists game_id uuid references public.studio_games(id) on delete cascade;
+alter table public.studio_game_updates add column if not exists title text not null default '';
+alter table public.studio_game_updates add column if not exists body text not null default '';
+alter table public.studio_game_updates add column if not exists status text not null default 'draft';
+alter table public.studio_game_updates add column if not exists published_at timestamptz;
+alter table public.studio_game_updates add column if not exists created_at timestamptz not null default now();
+alter table public.studio_game_updates add column if not exists updated_at timestamptz not null default now();
+
 create table if not exists public.studio_tasks (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -197,17 +205,34 @@ create policy "Admin inserts news" on public.studio_news for insert to authentic
 create policy "Admin updates news" on public.studio_news for update to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
 create policy "Admin deletes news" on public.studio_news for delete to authenticated using (public.is_somnex_admin());
 
-drop policy if exists "Published game updates are public" on public.studio_game_updates;
-drop policy if exists "Admin manages game updates" on public.studio_game_updates;
+-- Remove any legacy permissive policies on this table before defining least-privilege rules.
+do $
+declare p record;
+begin
+  for p in
+    select policyname from pg_policies
+    where schemaname = 'public' and tablename = 'studio_game_updates'
+  loop
+    execute format('drop policy if exists %I on public.studio_game_updates', p.policyname);
+  end loop;
+end $;
+
 create policy "Published game updates are public" on public.studio_game_updates
   for select to anon, authenticated using (
-    (status = 'published' and exists (
+    status = 'published' and exists (
       select 1 from public.studio_games g
       where g.id = game_id and g.is_published = true
-    )) or public.is_somnex_admin()
+    )
   );
-create policy "Admin manages game updates" on public.studio_game_updates
-  for all to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
+create policy "SOMNEX admin reads all game updates" on public.studio_game_updates
+  for select to authenticated using (public.is_somnex_admin());
+create policy "SOMNEX admin inserts game updates" on public.studio_game_updates
+  for insert to authenticated with check (public.is_somnex_admin());
+create policy "SOMNEX admin updates game updates" on public.studio_game_updates
+  for update to authenticated using (public.is_somnex_admin())
+  with check (public.is_somnex_admin());
+create policy "SOMNEX admin deletes game updates" on public.studio_game_updates
+  for delete to authenticated using (public.is_somnex_admin());
 
 drop policy if exists "Admin manages tasks" on public.studio_tasks;
 create policy "Admin manages tasks" on public.studio_tasks
