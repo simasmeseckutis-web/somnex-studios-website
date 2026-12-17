@@ -205,17 +205,27 @@ create policy "Admin inserts news" on public.studio_news for insert to authentic
 create policy "Admin updates news" on public.studio_news for update to authenticated using (public.is_somnex_admin()) with check (public.is_somnex_admin());
 create policy "Admin deletes news" on public.studio_news for delete to authenticated using (public.is_somnex_admin());
 
--- Remove any legacy permissive policies on this table before defining least-privilege rules.
-do $
-declare p record;
-begin
-  for p in
-    select policyname from pg_policies
-    where schemaname = 'public' and tablename = 'studio_game_updates'
-  loop
-    execute format('drop policy if exists %I on public.studio_game_updates', p.policyname);
-  end loop;
-end $;
+-- Restrictive guards prevent any pre-existing permissive policy from widening access.
+drop policy if exists "SOMNEX game updates select guard" on public.studio_game_updates;
+drop policy if exists "SOMNEX game updates insert guard" on public.studio_game_updates;
+drop policy if exists "SOMNEX game updates update guard" on public.studio_game_updates;
+drop policy if exists "SOMNEX game updates delete guard" on public.studio_game_updates;
+create policy "SOMNEX game updates select guard" on public.studio_game_updates
+  as restrictive for select to anon, authenticated using (
+    public.is_somnex_admin() or (
+      status = 'published' and exists (
+        select 1 from public.studio_games g
+        where g.id = game_id and g.is_published = true
+      )
+    )
+  );
+create policy "SOMNEX game updates insert guard" on public.studio_game_updates
+  as restrictive for insert to authenticated with check (public.is_somnex_admin());
+create policy "SOMNEX game updates update guard" on public.studio_game_updates
+  as restrictive for update to authenticated using (public.is_somnex_admin())
+  with check (public.is_somnex_admin());
+create policy "SOMNEX game updates delete guard" on public.studio_game_updates
+  as restrictive for delete to authenticated using (public.is_somnex_admin());
 
 create policy "Published game updates are public" on public.studio_game_updates
   for select to anon, authenticated using (
